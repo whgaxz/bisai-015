@@ -1,10 +1,20 @@
-from pathlib import Path
+import os
 
-LINE = "Who touched the thermostat? It's 72 in here. I didn't pay to heat the whole street. Put on a sweater. -Dad".strip()
+ENTRY = (
+    "Who touched the thermostat? It's 72 in here. "
+    "I didn't pay to heat the whole street. "
+    "Put on a sweater. -Dad"
+)
 
-assert 1 <= len(LINE) <= 160
-assert "\n" not in LINE
 
-out = Path("/output/entry.txt")
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(LINE, encoding="utf-8")
+def main():
+    assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
